@@ -1,0 +1,46 @@
+main {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  /* width: 100%;
+  height: 100%; */
+  color: white;
+  align-items: center;
+}
+
+.title {
+  font-size: 5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.info {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+.start-button {
+  width: 7.5rem;
+  height: 3.1rem;
+  background: linear-gradient(
+    rgba(13, 13, 13, 0.8) 0%,
+    rgba(203, 98, 255) 100%
+  );
+  border-radius: 5.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.006rem solid #000000;
+  box-shadow: inset 0 0 1.12rem 0.39rem rgba(203, 98, 255, 0.6);
+  position: absolute;
+  z-index: 1;
+  bottom: -3rem;
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 500;
+}
