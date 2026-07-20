@@ -1,10 +1,13 @@
 import { Bloom, EffectComposer } from "@react-three/postprocessing";
 import { OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
-import { useRef } from "react";
+import { useState, useRef } from "react";
+import { MOUSE } from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { TreeScene } from "../tree/TreeScene";
 import { SpaceBackground } from "./SpaceBackground";
+import { ViewModeController } from "./ViewModeController";
+import { ViewModeToggle } from "./ViewModeToggle";
 import { ZoomControl } from "./ZoomControl";
 
 const MIN_DISTANCE = 6;
@@ -12,6 +15,7 @@ const MAX_DISTANCE = 70;
 
 export function SpaceScene() {
   const controlsRef = useRef<OrbitControlsImpl>(null);
+  const [is2D, setIs2D] = useState(false);
 
   return (
     <div style={{ position: "relative", width: "100%", height: "100%" }}>
@@ -32,7 +36,9 @@ export function SpaceScene() {
           minDistance={MIN_DISTANCE}
           maxDistance={MAX_DISTANCE}
           zoomToCursor
+          mouseButtons={{ LEFT: MOUSE.ROTATE, MIDDLE: MOUSE.PAN, RIGHT: MOUSE.PAN }}
         />
+        <ViewModeController is2D={is2D} controlsRef={controlsRef} />
 
         <EffectComposer multisampling={4}>
           <Bloom
@@ -46,6 +52,7 @@ export function SpaceScene() {
       </Canvas>
 
       <ZoomControl controlsRef={controlsRef} minDistance={MIN_DISTANCE} maxDistance={MAX_DISTANCE} />
+      <ViewModeToggle is2D={is2D} onToggle={() => setIs2D((prev) => !prev)} />
     </div>
   );
 }
