@@ -3,44 +3,59 @@ import type { TreeNodeInput } from "./types";
 export const demoTree: TreeNodeInput = {
   id: "root",
   type: "root",
-  title: "백엔드",
+  title: "프론트엔드",
   children: [
     {
-      id: "decision-architecture",
+      id: "decision-jwt",
       type: "decision",
-      title: "아키텍처 설계",
+      title: "JWT 사용",
       children: [
         {
-          id: "task-api-design",
+          id: "task-interceptor",
           type: "task",
-          title: "API 설계",
+          title: "인터셉터 구현",
           children: [
-            { id: "issue-auth", type: "issue", title: "인증 방식 결정" },
-            { id: "issue-rate-limit", type: "issue", title: "레이트리밋 정책" },
+            {
+              id: "issue-httponly-cookie",
+              type: "issue",
+              title: "httpOnly 쿠키 처리 문제",
+            },
+            {
+              id: "issue-token-refresh",
+              type: "issue",
+              title: "토큰 재발급 타이밍",
+            },
           ],
         },
         {
-          id: "task-db-schema",
+          id: "task-login-persist",
           type: "task",
-          title: "DB 스키마 설계",
+          title: "로그인 상태 유지",
           children: [
-            { id: "issue-normalization", type: "issue", title: "정규화 수준 결정" },
+            {
+              id: "issue-refresh-flicker",
+              type: "issue",
+              title: "새로고침 시 깜빡임",
+            },
           ],
         },
       ],
     },
     {
-      id: "decision-deployment",
+      id: "decision-state-management",
       type: "decision",
-      title: "배포 전략",
+      title: "상태 관리 전략",
       children: [
         {
-          id: "task-cicd",
+          id: "task-global-store",
           type: "task",
-          title: "CI/CD 구축",
+          title: "전역 스토어 설계",
           children: [
-            { id: "issue-rollback", type: "issue", title: "롤백 전략" },
-            { id: "issue-zero-downtime", type: "issue", title: "무중단 배포" },
+            {
+              id: "issue-cache-sync",
+              type: "issue",
+              title: "서버 상태와 캐시 동기화",
+            },
           ],
         },
       ],

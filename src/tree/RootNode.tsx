@@ -1,8 +1,9 @@
 import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { NODE_VISUALS } from "./constants";
+import { nodeVertexShader, starFragmentShader } from "./shaders/nodeMaterial";
 import type { TreeRuntime } from "./useTreeRuntime";
 
 interface RootNodeProps {
@@ -20,11 +21,25 @@ export function RootNode({ id, runtime, controlsRef }: RootNodeProps) {
   const dragPlaneQuaternion = useRef(new THREE.Quaternion());
   const { camera } = useThree();
   const visual = NODE_VISUALS.root;
+  const materialRef = useRef<THREE.ShaderMaterial>(null);
 
-  useFrame(() => {
+  const uniforms = useMemo(
+    () => ({
+      uBaseColor: { value: new THREE.Color(visual.baseColor) },
+      uBandColor: { value: new THREE.Color(visual.bandColor) },
+      uGlowColor: { value: new THREE.Color(visual.glowColor) },
+      uTime: { value: 0 },
+    }),
+    [visual],
+  );
+
+  useFrame((_, delta) => {
     const state = runtime.nodeStates.get(id);
     if (state && meshRef.current) {
       meshRef.current.position.copy(state.current);
+    }
+    if (materialRef.current) {
+      materialRef.current.uniforms.uTime.value += delta;
     }
   }, 1);
 
@@ -59,11 +74,12 @@ export function RootNode({ id, runtime, controlsRef }: RootNodeProps) {
   return (
     <>
       <mesh ref={meshRef} onPointerDown={handlePointerDown}>
-        <sphereGeometry args={[visual.radius, 32, 32]} />
-        <meshStandardMaterial
-          color={visual.color}
-          emissive={visual.color}
-          emissiveIntensity={visual.emissiveIntensity}
+        <sphereGeometry args={[visual.radius, 48, 48]} />
+        <shaderMaterial
+          ref={materialRef}
+          uniforms={uniforms}
+          vertexShader={nodeVertexShader}
+          fragmentShader={starFragmentShader}
           toneMapped={false}
         />
       </mesh>
