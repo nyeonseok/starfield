@@ -1,13 +1,13 @@
 import { useState } from "react";
 import StarfieldBackground from "./components/StarfieldBackground";
-import { SpaceScene } from "./scene/SpaceScene";
+import { SpaceTree } from "./SpaceTree";
 import "./app.css";
 
 function App() {
   const [started, setStarted] = useState(false);
 
   if (started) {
-    return <SpaceScene />;
+    return <SpaceTree />;
   }
 
   return (
